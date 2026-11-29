@@ -1,0 +1,61 @@
+<!DOCTYPE html> <!-- Informa ao navegador que o documento é HTML5 -->
+<html lang="pt-BR"> <!-- Raiz da página, em português do Brasil -->
+<head> <!-- Início do cabeçalho -->
+  <meta charset="UTF-8"> <!-- Codificação que permite acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta a página ao celular -->
+  <title>Exercício 20: total com IPI</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="../estilo.css"> <!-- Liga o CSS compartilhado -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Início do conteúdo visível -->
+  <main class="pagina"> <!-- Container central -->
+    <a class="voltar" href="../index.html">&larr; Voltar para a lista</a> <!-- Link para a página inicial -->
+    <h1>Exercício 20: total com IPI</h1> <!-- Título do exercício -->
+    <p class="subtitulo">Clique em Executar e responda às perguntas que aparecerem.</p> <!-- Instrução -->
+    <button id="executar" class="btn">Executar exercício</button> <!-- Botão que inicia o exercício -->
+    <pre id="saida" class="saida"></pre> <!-- Área onde os resultados são escritos -->
+  </main> <!-- Fim do container -->
+  <script> <!-- Início do código JavaScript do exercício -->
+const saida = document.getElementById("saida"); // área <pre> onde os resultados aparecem
+const botao = document.getElementById("executar"); // botão que dispara o exercício
+
+// Função auxiliar: escreve uma linha de resultado na tela (e também no console do navegador)
+function mostrar(msg) { // recebe o texto a ser exibido
+  saida.textContent += msg + '\n'; // adiciona o texto e uma quebra de linha na área de resultado
+  console.log(msg); // mostra também no console (F12)
+} // fim da função mostrar
+
+// Função auxiliar: abre uma caixa de pergunta (prompt) e devolve o texto digitado
+function texto(msg) { // recebe a mensagem a ser exibida
+  const resposta = prompt(msg); // mostra a caixa e espera o usuário digitar (null se cancelar)
+  return resposta === null ? '' : resposta.trim(); // se cancelou devolve vazio; senão remove espaços das pontas
+} // fim da função texto
+
+// Função auxiliar: pergunta algo e devolve um número real (aceita vírgula ou ponto)
+function numero(msg) { // recebe a mensagem a ser exibida
+  return parseFloat(texto(msg).replace(',', '.')); // troca vírgula por ponto e converte para número
+} // fim da função numero
+
+// Função auxiliar: pergunta algo e devolve um número inteiro
+function inteiro(msg) { // recebe a mensagem a ser exibida
+  return parseInt(texto(msg), 10); // converte o texto para inteiro na base 10
+} // fim da função inteiro
+
+function exercicio() { // função que contém o exercício
+  const ipi = numero('Percentual do IPI: '); // lê o percentual de IPI
+  const cod1 = texto('Código da peça 1: '); // lê o código da peça 1
+  const valor1 = numero('Valor da peça 1: '); // lê o valor da peça 1
+  const quant1 = inteiro('Quantidade da peça 1: '); // lê a quantidade da peça 1
+  const cod2 = texto('Código da peça 2: '); // lê o código da peça 2
+  const valor2 = numero('Valor da peça 2: '); // lê o valor da peça 2
+  const quant2 = inteiro('Quantidade da peça 2: '); // lê a quantidade da peça 2
+  const total = (valor1 * quant1 + valor2 * quant2) * (1 + ipi / 100); // fórmula do enunciado
+  mostrar(`Peças ${cod1} e ${cod2} - Total com IPI: R$ ${total.toFixed(2)}`); // mostra o total
+} // fim do exercício 20
+
+botao.addEventListener("click", () => { // quando clicar no botão Executar
+  saida.textContent = ""; // limpa os resultados anteriores
+  exercicio(); // roda o exercício
+}); // fim do clique
+  </script> <!-- Fim do código JavaScript -->
+</body> <!-- Fim do conteúdo visível -->
+</html> <!-- Fim do documento -->

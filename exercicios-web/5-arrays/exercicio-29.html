@@ -1,0 +1,46 @@
+<!DOCTYPE html> <!-- Informa ao navegador que o documento é HTML5 -->
+<html lang="pt-BR"> <!-- Raiz da página, em português do Brasil -->
+<head> <!-- Início do cabeçalho -->
+  <meta charset="UTF-8"> <!-- Codificação que permite acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta a página ao celular -->
+  <title>Exercício 29: 15 números aleatórios</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="../estilo.css"> <!-- Liga o CSS compartilhado -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Início do conteúdo visível -->
+  <main class="pagina"> <!-- Container central -->
+    <a class="voltar" href="../index.html">&larr; Voltar para a lista</a> <!-- Link para a página inicial -->
+    <h1>Exercício 29: 15 números aleatórios</h1> <!-- Título do exercício -->
+    <p class="subtitulo">Clique em Executar e responda às perguntas que aparecerem.</p> <!-- Instrução -->
+    <button id="executar" class="btn">Executar exercício</button> <!-- Botão que inicia o exercício -->
+    <pre id="saida" class="saida"></pre> <!-- Área onde os resultados são escritos -->
+  </main> <!-- Fim do container -->
+  <script> <!-- Início do código JavaScript do exercício -->
+const saida = document.getElementById("saida"); // área <pre> onde os resultados aparecem
+const botao = document.getElementById("executar"); // botão que dispara o exercício
+
+// Função auxiliar: escreve uma linha de resultado na tela (e também no console do navegador)
+function mostrar(msg) { // recebe o texto a ser exibido
+  saida.textContent += msg + '\n'; // adiciona o texto e uma quebra de linha na área de resultado
+  console.log(msg); // mostra também no console (F12)
+} // fim da função mostrar
+
+// Função auxiliar: devolve um número aleatório inteiro entre min e max (inclusive)
+function aleatorio(min, max) { // recebe o limite mínimo e o máximo
+  return Math.floor(Math.random() * (max - min + 1)) + min; // sorteia e ajusta para o intervalo
+} // fim da função aleatorio
+
+function exercicio() { // função que contém o exercício
+  const lista = []; // cria a lista vazia
+  for (let i = 0; i < 15; i++) { // repete 15 vezes
+    lista.push(aleatorio(1, 100)); // sorteia de 1 a 100 e adiciona
+  } // fim do for
+  mostrar(lista); // mostra a lista completa
+} // fim do exercício 29
+
+botao.addEventListener("click", () => { // quando clicar no botão Executar
+  saida.textContent = ""; // limpa os resultados anteriores
+  exercicio(); // roda o exercício
+}); // fim do clique
+  </script> <!-- Fim do código JavaScript -->
+</body> <!-- Fim do conteúdo visível -->
+</html> <!-- Fim do documento -->

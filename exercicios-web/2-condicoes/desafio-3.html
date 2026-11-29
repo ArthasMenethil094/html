@@ -1,0 +1,51 @@
+<!DOCTYPE html> <!-- Informa ao navegador que o documento é HTML5 -->
+<html lang="pt-BR"> <!-- Raiz da página, em português do Brasil -->
+<head> <!-- Início do cabeçalho -->
+  <meta charset="UTF-8"> <!-- Codificação que permite acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta a página ao celular -->
+  <title>Desafio 3: menor de três números</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="../estilo.css"> <!-- Liga o CSS compartilhado -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Início do conteúdo visível -->
+  <main class="pagina"> <!-- Container central -->
+    <a class="voltar" href="../index.html">&larr; Voltar para a lista</a> <!-- Link para a página inicial -->
+    <h1>Desafio 3: menor de três números</h1> <!-- Título do exercício -->
+    <p class="subtitulo">Clique em Executar e responda às perguntas que aparecerem.</p> <!-- Instrução -->
+    <button id="executar" class="btn">Executar exercício</button> <!-- Botão que inicia o exercício -->
+    <pre id="saida" class="saida"></pre> <!-- Área onde os resultados são escritos -->
+  </main> <!-- Fim do container -->
+  <script> <!-- Início do código JavaScript do exercício -->
+const saida = document.getElementById("saida"); // área <pre> onde os resultados aparecem
+const botao = document.getElementById("executar"); // botão que dispara o exercício
+
+// Função auxiliar: escreve uma linha de resultado na tela (e também no console do navegador)
+function mostrar(msg) { // recebe o texto a ser exibido
+  saida.textContent += msg + '\n'; // adiciona o texto e uma quebra de linha na área de resultado
+  console.log(msg); // mostra também no console (F12)
+} // fim da função mostrar
+
+// Função auxiliar: abre uma caixa de pergunta (prompt) e devolve o texto digitado
+function texto(msg) { // recebe a mensagem a ser exibida
+  const resposta = prompt(msg); // mostra a caixa e espera o usuário digitar (null se cancelar)
+  return resposta === null ? '' : resposta.trim(); // se cancelou devolve vazio; senão remove espaços das pontas
+} // fim da função texto
+
+// Função auxiliar: pergunta algo e devolve um número real (aceita vírgula ou ponto)
+function numero(msg) { // recebe a mensagem a ser exibida
+  return parseFloat(texto(msg).replace(',', '.')); // troca vírgula por ponto e converte para número
+} // fim da função numero
+
+function exercicio() { // função que contém o exercício
+  const a = numero('Primeiro número: '); // lê o primeiro número
+  const b = numero('Segundo número: '); // lê o segundo número
+  const c = numero('Terceiro número: '); // lê o terceiro número
+  mostrar(`O menor é ${Math.min(a, b, c)}`); // Math.min devolve o menor valor
+} // fim do desafio 3
+
+botao.addEventListener("click", () => { // quando clicar no botão Executar
+  saida.textContent = ""; // limpa os resultados anteriores
+  exercicio(); // roda o exercício
+}); // fim do clique
+  </script> <!-- Fim do código JavaScript -->
+</body> <!-- Fim do conteúdo visível -->
+</html> <!-- Fim do documento -->

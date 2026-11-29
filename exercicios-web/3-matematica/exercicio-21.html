@@ -1,0 +1,69 @@
+<!DOCTYPE html> <!-- Informa ao navegador que o documento é HTML5 -->
+<html lang="pt-BR"> <!-- Raiz da página, em português do Brasil -->
+<head> <!-- Início do cabeçalho -->
+  <meta charset="UTF-8"> <!-- Codificação que permite acentos e ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta a página ao celular -->
+  <title>Exercício 21: interrogatório</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="../estilo.css"> <!-- Liga o CSS compartilhado -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Início do conteúdo visível -->
+  <main class="pagina"> <!-- Container central -->
+    <a class="voltar" href="../index.html">&larr; Voltar para a lista</a> <!-- Link para a página inicial -->
+    <h1>Exercício 21: interrogatório</h1> <!-- Título do exercício -->
+    <p class="subtitulo">Clique em Executar e responda às perguntas que aparecerem.</p> <!-- Instrução -->
+    <button id="executar" class="btn">Executar exercício</button> <!-- Botão que inicia o exercício -->
+    <pre id="saida" class="saida"></pre> <!-- Área onde os resultados são escritos -->
+  </main> <!-- Fim do container -->
+  <script> <!-- Início do código JavaScript do exercício -->
+const saida = document.getElementById("saida"); // área <pre> onde os resultados aparecem
+const botao = document.getElementById("executar"); // botão que dispara o exercício
+
+// Função auxiliar: escreve uma linha de resultado na tela (e também no console do navegador)
+function mostrar(msg) { // recebe o texto a ser exibido
+  saida.textContent += msg + '\n'; // adiciona o texto e uma quebra de linha na área de resultado
+  console.log(msg); // mostra também no console (F12)
+} // fim da função mostrar
+
+// Função auxiliar: abre uma caixa de pergunta (prompt) e devolve o texto digitado
+function texto(msg) { // recebe a mensagem a ser exibida
+  const resposta = prompt(msg); // mostra a caixa e espera o usuário digitar (null se cancelar)
+  return resposta === null ? '' : resposta.trim(); // se cancelou devolve vazio; senão remove espaços das pontas
+} // fim da função texto
+
+function exercicio() { // função que contém o exercício
+  const perguntas = [ // lista com as 8 perguntas
+    'Trocou mensagens com a vítima?', // pergunta 1
+    'Esteve no local do crime?', // pergunta 2
+    'Mora perto da vítima?', // pergunta 3
+    'Devia dinheiro para a vítima?', // pergunta 4
+    'Trabalha ou já trabalhou com a vítima?', // pergunta 5
+    'Tinha relacionamento amoroso com a vítima?', // pergunta 6
+    'Ficou feliz com o que aconteceu?', // pergunta 7
+    'Possui arma de fogo?', // pergunta 8
+  ]; // fim da lista
+  let sims = 0; // contador de respostas "sim"
+  for (const p of perguntas) { // percorre cada pergunta
+    const r = (texto(`${p} (s/n): `)).toLowerCase(); // lê a resposta em minúsculo
+    if (r === 's' || r === 'sim') { // se a resposta for positiva
+      sims++; // soma 1 ao contador
+    } // fim do if
+  } // fim do for
+  mostrar(`Respostas "sim": ${sims}`); // mostra o total de "sim"
+  if (sims === 8) { // todas positivas
+    mostrar('Assassino'); // classificação máxima
+  } else if (sims >= 5) { // de 5 a 7
+    mostrar('Possível criminoso'); // classificação intermediária
+  } else if (sims === 4) { // exatamente 4
+    mostrar('Suspeito'); // classificação de suspeito
+  } else { // menos de 4
+    mostrar('Inocente'); // classificação de inocente
+  } // fim do if/else
+} // fim do exercício 21
+
+botao.addEventListener("click", () => { // quando clicar no botão Executar
+  saida.textContent = ""; // limpa os resultados anteriores
+  exercicio(); // roda o exercício
+}); // fim do clique
+  </script> <!-- Fim do código JavaScript -->
+</body> <!-- Fim do conteúdo visível -->
+</html> <!-- Fim do documento -->

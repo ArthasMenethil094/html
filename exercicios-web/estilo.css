@@ -1,0 +1,82 @@
+/* Estilo compartilhado por todas as páginas */
+:root { /* Variáveis de cor */
+  --fundo: #f0f0f5; /* Fundo cinza claro */
+  --borda: #dcdce4; /* Cor das bordas */
+  --azul: #2f5be7; /* Azul de destaque */
+  --texto: #1c1c22; /* Cor do texto */
+} /* Fim das variáveis */
+* { /* Todos os elementos */
+  box-sizing: border-box; /* Largura inclui padding e borda */
+} /* Fim da regra */
+body { /* Corpo da página */
+  margin: 0; /* Sem margem */
+  background: var(--fundo); /* Fundo cinza claro */
+  color: var(--texto); /* Cor do texto */
+  font-family: 'Segoe UI', Arial, sans-serif; /* Fonte da página */
+} /* Fim da regra */
+.pagina { /* Container central */
+  max-width: 760px; /* Largura máxima */
+  margin: 0 auto; /* Centraliza */
+  padding: 32px 20px 60px; /* Espaço interno */
+} /* Fim da regra */
+.etiqueta { /* Texto pequeno azul */
+  margin: 0 0 6px; /* Espaço embaixo */
+  color: var(--azul); /* Cor azul */
+  font-size: 12px; /* Fonte pequena */
+  font-weight: 700; /* Negrito */
+  text-transform: uppercase; /* Maiúsculas */
+} /* Fim da regra */
+h1 { /* Título principal */
+  margin: 0 0 8px; /* Espaço embaixo */
+  font-size: 32px; /* Fonte grande */
+} /* Fim da regra */
+h2 { /* Título dos cartões */
+  margin: 0 0 12px; /* Espaço embaixo */
+  font-size: 20px; /* Fonte média */
+} /* Fim da regra */
+.subtitulo { /* Frase abaixo do título */
+  margin: 0 0 24px; /* Espaço embaixo */
+  color: #55555f; /* Cinza suave */
+} /* Fim da regra */
+.cartao { /* Cartão branco */
+  background: #fff; /* Fundo branco */
+  border: 1px solid var(--borda); /* Borda fina */
+  border-radius: 12px; /* Cantos arredondados */
+  padding: 20px 24px; /* Espaço interno */
+  margin-bottom: 20px; /* Espaço entre cartões */
+} /* Fim da regra */
+.links { /* Lista de links */
+  margin: 0; /* Sem margem */
+  padding-left: 20px; /* Recuo da lista */
+  line-height: 1.9; /* Espaço entre linhas */
+} /* Fim da regra */
+a { /* Links */
+  color: var(--azul); /* Cor azul */
+} /* Fim da regra */
+.voltar { /* Link "voltar" */
+  display: inline-block; /* Permite margem */
+  margin-bottom: 16px; /* Espaço embaixo */
+  font-size: 14px; /* Fonte menor */
+} /* Fim da regra */
+.btn { /* Botão Executar */
+  padding: 12px 18px; /* Espaço interno */
+  border: none; /* Sem borda */
+  border-radius: 6px; /* Cantos arredondados */
+  background: var(--azul); /* Fundo azul */
+  color: #fff; /* Texto branco */
+  font-size: 15px; /* Tamanho da fonte */
+  cursor: pointer; /* Mãozinha ao passar o mouse */
+} /* Fim da regra */
+.btn:hover { /* Botão com mouse em cima */
+  background: #2549c0; /* Azul mais escuro */
+} /* Fim da regra */
+.saida { /* Área de resultados */
+  min-height: 120px; /* Altura mínima */
+  margin-top: 20px; /* Espaço acima */
+  padding: 16px; /* Espaço interno */
+  background: #fff; /* Fundo branco */
+  border: 1px solid var(--borda); /* Borda fina */
+  border-radius: 12px; /* Cantos arredondados */
+  font-size: 15px; /* Tamanho da fonte */
+  white-space: pre-wrap; /* Respeita quebras de linha e quebra linhas longas */
+} /* Fim da regra */

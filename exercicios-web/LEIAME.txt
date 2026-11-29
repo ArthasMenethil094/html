@@ -1,0 +1,5 @@
+Como usar no VS Code:
+ 1. Abra a pasta "exercicios-web" no VS Code (File > Open Folder).
+ 2. Clique com o botão direito em index.html > Open with Live Server (ou "Go Live").
+ 3. Escolha o exercício, clique em "Executar exercício" e responda às caixas que aparecerem.
+Os resultados aparecem na tela e também no console (F12).
